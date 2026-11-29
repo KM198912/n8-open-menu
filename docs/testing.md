@@ -15,7 +15,7 @@ cores/tb/run.sh          (Icarus Verilog 12; on Windows through WSL:
 | `tb_mmc1.v` | MMC1 serial port, PRG/CHR modes, mirroring, PRG RAM, SUROM |
 | `tb_mmc3.v` | MMC3 banking, PRG RAM protect, scanline IRQ with a PPU fetch model (A12 filter, latch 0, BG/sprite table layouts) |
 | `tb_mmc5.v` | MMC5 PRG/CHR/RAM, nametables, fill mode, ExRAM, scanline detection and IRQ from real PPU reads, 8x16 sets, extended attributes, vertical split (left/right, counter, attributes, `$5202`); monitors that the data buses are only driven when allowed |
-| `tb_simple.v` | discrete mappers (`-Ptb_simple.M=<mapper>`): UxROM, CNROM, AxROM, GxROM, Color Dreams, UNROM 512 (decode with/without battery bit, one-screen, four-screen in CHR RAM, 32 KB CHR RAM), NSF mapper 31 (4 KB slots, power-on `$FF`), BNROM / NINA-001 (both paths, NINA's registers in its RAM), Camerica (bank only at `$C000-$FFFF`, Micro Machines' `$8000` write ignored, Fire Hawk one-screen after `$9000`) |
+| `tb_simple.v` | discrete mappers (`-Ptb_simple.M=<mapper>`): UxROM, CNROM, AxROM, GxROM, Color Dreams, CPROM (fixed page at `$0000`, four 4 KB pages at `$1000`, 8 KB header mask), UNROM 512 (decode with/without battery bit, one-screen, four-screen in CHR RAM, 32 KB CHR RAM), NSF mapper 31 (4 KB slots, power-on `$FF`), BNROM / NINA-001 (both paths, NINA's registers in its RAM), Camerica (bank only at `$C000-$FFFF`, Micro Machines' `$8000` write ignored, Fire Hawk one-screen after `$9000`) |
 | `tb_vrc4.v` | VRC2/VRC4 (`-Ptb_vrc4.M=21/22/23/25`): both address-line pairs, PRG incl. swap mode, CHR 9 bits / VRC2a shift, mirroring, PRG RAM, IRQ wiring (nibble latch, control, acknowledge; the IRQ itself via `tb_vrc6`) |
 | `tb_a53.v` | Action 53: the wiki's bank table (32K / UNROM / fixed halves, outer sizes 32-256 KB), CHR RAM bank, nametable modes incl. one-screen via `$00`/`$01` bit 4, register select |
 | `tb_fme7.v` | Sunsoft FME-7: all 16 commands, PRG incl. `$6000` ROM / RAM / open bus, CHR, mirroring, IRQ (wrap, enable bits, acknowledge, keeps counting), split line NTSC vs. PAL with and without the fix (shallow and deep split) |
@@ -43,7 +43,7 @@ Runs the user's own BIOS dump, patched as the menu patches it
 (`fdsdisk.py`: `.fds` sides, block tables, BIOS patch), on a Python model
 of `map_fds.v`, from the BIOS reset vector. Prints both nametables (BIOS
 font), the frame the game's code was first reached, the blocks read and
-written, and lost bytes. NTSC only; base cycle counts (slightly
+written, and lost bytes. NTSC only; base cycle counts plus branch penalties (slightly
 optimistic). The model has the automatic side swap too (`FDSBoard`:
 `auto_ejects`, `id_swaps`). Zelda II (2026-11-26): license screen, all 16 blocks of side
 A, game code from frame 743, no lost bytes; the BIOS needs 92-105 cycles

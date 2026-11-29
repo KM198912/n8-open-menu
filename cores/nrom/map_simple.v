@@ -5,6 +5,10 @@
 //   3  CNROM   PRG fixed 16/32 KB, 8 KB CHR bank (bits 5:0), header mirroring
 //   7  AxROM   32 KB PRG bank (bits 3:0), CHR RAM, one-screen mirroring from
 //              bit 4 (0 = lower, 1 = upper nametable)
+//  13  CPROM   PRG fixed 32 KB, 16 KB CHR RAM: 4 KB at $0000 fixed (the first
+//              page), 4 KB at $1000 from bits 1:0 (one of four pages); header
+//              mirroring (the board: vertical). Power-on bank: not documented,
+//              0 here.
 //  11  Color Dreams  32 KB PRG bank (bits 1:0), 8 KB CHR bank (bits 7:4),
 //              header mirroring (bits 3:2 only feed the lockout defeat)
 //  34  BNROM and NINA-001 in one: BNROM's register at $8000-$FFFF (bits
@@ -147,6 +151,7 @@ module map_simple #(
 
     // ---------------------------------------------------------------- CHR
     // CNROM / GxROM: 8 KB CHR bank; UxROM / AxROM / Camerica: 8 KB CHR RAM
+    // CPROM: 4 KB CHR RAM page at $1000 (16 KB), $0000 fixed to page 0
     // mapper 30 four-screen: PPU $2000-$3FFF -> the last 8 KB of the 32 KB CHR RAM
     wire fs30 = (MAPPER == 30) && map_cfg[3] && map_cfg[0];
     assign chr_a   = (fs30 && ppu_addr[13]) ? { 6'b000011, ppu_addr[12:10] } :
@@ -155,6 +160,7 @@ module map_simple #(
                      (MAPPER == 66) ? { 4'b0000, bank[1:0], ppu_addr[12:10] } :
                      (MAPPER == 11) ? { 2'b00, bank[7:4], ppu_addr[12:10] } :
                      (MAPPER == 34) ? { 3'b000, (ppu_addr[12] ? chr1 : chr0), ppu_addr[11:10] } :
+                     (MAPPER == 13) ? { 5'b00000, (ppu_addr[12] ? bank[1:0] : 2'b00), ppu_addr[11:10] } :
                                       { 6'b000000, ppu_addr[12:10] };
     assign chr_sel = ~ppu_addr[13] | fs30;
     assign chr_wr  = chr_is_ram & (~ppu_addr[13] | fs30) & ~ppu_wr;

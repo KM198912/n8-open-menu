@@ -25,6 +25,7 @@ revision sets the `MAPPER` parameter and becomes its own RBF:
 | 69 FME-7    | `n8_fme7` | `map_fme7.v` | `/EDFC/MAPS/169.RBF`   |
 | 71 Camerica | `n8_camerica` | `map_simple.v` | `/EDFC/MAPS/171.RBF` |
 | 11 Color Dreams | `n8_cdream` | `map_simple.v` | `/EDFC/MAPS/111.RBF` |
+| 13 CPROM    | `n8_cprom` | `map_simple.v` | `/EDFC/MAPS/113.RBF` |
 | 34 BNROM / NINA-001 | `n8_m34` | `map_simple.v` | `/EDFC/MAPS/134.RBF` |
 | 4 MMC3      | `n8_mmc3` | `map_mmc3.v` | `/EDFC/MAPS/104.RBF`   |
 | 5 MMC5      | `n8_mmc5` | `map_mmc5.v` | `/EDFC/MAPS/105.RBF`   |

@@ -107,7 +107,7 @@ old_sel:    .res 1          ; cursor / first visible row before a move
 old_top:    .res 1
 err:        .res 1
 width:      .res 1
-pop_sel:    .res 1          ; popup: highlighted item (0-2)
+pop_sel:    .res 1          ; popup: highlighted item (0-3)
 mi_n:       .res 1          ; mapinfo.s: number of mappers
 mi_i:       .res 1          ; mapinfo.s: MAPROUT entry
 
@@ -167,7 +167,7 @@ order:      .res 128        ; list position -> LIST record (sorted, list_sort)
 console:    .res 1          ; console region (region.s: RG_NTSC/PAL/DENDY)
 gregion:    .res 1          ; region of the selected game
 pal_fix:    .res 1          ; 1 = NTSC game on a PAL console: correct
-no_fix:     .res 1          ; B was held when A started the game
+no_fix:     .res 1          ; 1: start without the NTSC-on-PAL correction
 rg_try:     .res 1
 rg_p:       .res 1
 rg_s:       .res 1
@@ -502,13 +502,13 @@ activate:
 @deep:
     rts
 
-; start the selected file (sel)
+; start the selected file (sel); start_nf: with no_fix already set
 start_file:
+    lda #0                  ; with the NTSC-on-PAL correction
+    sta no_fix
+start_nf:
     jsr load_screen         ; stays while PRG loads; the loader turns rendering
                             ; off (in vblank) before CHR: one change to black
-    lda joy                 ; B held with A: no NTSC-on-PAL correction
-    and #BTN_B
-    sta no_fix
     jsr launch              ; returns only on error
     sta err
     jsr menu_gfx
@@ -584,7 +584,9 @@ load_screen:
 
 ; ---------------------------------------------------------------- popup
 ; A on a file: a box over the list (FILE MENU) with SELECT + LOAD,
-; SELECT ONLY, ROM INFO. Up/Down moves the highlight, A confirms, B closes.
+; SELECT ONLY, ROM INFO and - only on a PAL console - LOAD NO PAL FIX
+; (starts without the NTSC-on-PAL correction; for a PAL game the same as
+; SELECT + LOAD). Up/Down moves the highlight, A confirms, B closes.
 ; Drawn and removed with rendering on, a few rows per vblank (no black
 ; frame). The box covers columns 8-23, rows 4-19: whole attribute bytes, so
 ; palettes 1/2 colour it exactly; each item has its own 2-row band.
@@ -594,15 +596,29 @@ BOX_W    = 16
 BOX_H    = 16
 BOX_ITEM = 10               ; row of item 0; items 2 rows apart
 BOX_ROWS_PF = 4             ; box rows per vblank (~310 cycles each)
+BOX_NOFIX = 12              ; box row of LOAD NO PAL FIX (item 3)
+
+; pop_max: A = the last popup item (3 on a PAL console, else 2)
+pop_max:
+    lda console
+    cmp #RG_PAL
+    beq :+
+    lda #2
+    rts
+:   lda #3
+    rts
 
 popup:
     lda dcount
-    beq @done
+    beq @ret
     jsr sel_rec
     ldy #REC_ATTR
     lda (rec),y
     and #$10
-    bne @done               ; folders: no menu
+    beq @file               ; folders: no menu
+@ret:
+    rts
+@file:
     lda #0
     sta pop_sel
     jsr box_open
@@ -620,8 +636,8 @@ popup:
     lda joy_new
     and #BTN_DOWN
     beq @b
-    lda pop_sel
-    cmp #2
+    jsr pop_max
+    cmp pop_sel
     beq @loop
     inc pop_sel
     jsr box_hl
@@ -639,20 +655,25 @@ popup:
     beq @load
     cmp #1
     beq @only
+    cmp #3
+    beq @nofix
     jsr rom_info
     jsr menu_gfx
     jmp redraw
 @load:
     jsr lg_store            ; SELECT + LOAD (lastgame.s)
     jmp start_file
+@nofix:
+    jsr lg_store            ; LOAD NO PAL FIX: as SELECT + LOAD, no correction
+    lda #1
+    sta no_fix
+    jmp start_nf
 @only:
     jsr lg_store            ; SELECT ONLY: store, close, show START: <name>
     jsr box_close
     jsr vwait
     jsr lg_draw
     jmp fix_scroll
-@done:
-    rts
 
 ; box attributes for pop_sel, then the box rows
 box_open:
@@ -685,6 +706,7 @@ box_hl:
 
 ; attribute bytes of the box (rows 4-19 = attribute rows 1-4, columns 8-23
 ; = attribute columns 2-5); quadrants: 1 = box, 2 = highlighted item band
+; (item 0: rows 10-11, 1: 12-13, 2: 14-15, 3: 16-17)
 box_attr:
     ldx #0                  ; attribute row 1..4 -> X = 0..3
 @row:
@@ -698,7 +720,7 @@ box_attr:
     bne @put
 @r2:
     cpx #2
-    bne @put
+    bne @r3
     lda #$55                ; rows 12-15: top = item 1, bottom = item 2
     ldy pop_sel
     cpy #1
@@ -707,6 +729,14 @@ box_attr:
 :   cpy #2
     bne @put
     lda #$A5
+    bne @put
+@r3:
+    cpx #3                  ; rows 4-7 (X = 0): plain box
+    bne @put
+    ldy pop_sel             ; rows 16-19: top half = item 3
+    cpy #3
+    bne @put
+    lda #$5A
 @put:
     sta tmp                 ; 4 bytes at $23C0 + (X + 1) * 8 + 2
     lda PPUSTATUS
@@ -729,7 +759,8 @@ box_attr:
     bne @row
     rts
 
-; box row tmp+3: 16 tiles of the box font (character + $80)
+; box row tmp+3: 16 tiles of the box font (character + $80); the
+; LOAD NO PAL FIX row stays blank unless the console is PAL
 box_row:
     lda tmp+3
     clc
@@ -741,6 +772,16 @@ box_row:
     sta ptr
     lda box_hi,x
     sta ptr+1
+    cpx #BOX_NOFIX
+    bne @put
+    lda console
+    cmp #RG_PAL
+    beq @put
+    lda #<bx_blank
+    sta ptr
+    lda #>bx_blank
+    sta ptr+1
+@put:
     ldy #0
 @c: lda (ptr),y
     ora #$80
@@ -796,17 +837,18 @@ box_close:
 box_lo:
     .byte <bx_blank, <bx_title, <bx_line, <bx_blank, <bx_blank, <bx_blank
     .byte <bx_load, <bx_blank, <bx_only, <bx_blank, <bx_info, <bx_blank
-    .byte <bx_blank, <bx_blank, <bx_blank, <bx_blank
+    .byte <bx_nofix, <bx_blank, <bx_blank, <bx_blank
 box_hi:
     .byte >bx_blank, >bx_title, >bx_line, >bx_blank, >bx_blank, >bx_blank
     .byte >bx_load, >bx_blank, >bx_only, >bx_blank, >bx_info, >bx_blank
-    .byte >bx_blank, >bx_blank, >bx_blank, >bx_blank
+    .byte >bx_nofix, >bx_blank, >bx_blank, >bx_blank
 bx_blank: .byte "                "
 bx_title: .byte "   FILE MENU    "
 bx_line:  .byte "----------------"
 bx_load:  .byte " SELECT + LOAD  "
 bx_only:  .byte "  SELECT ONLY   "
 bx_info:  .byte "    ROM INFO    "
+bx_nofix: .byte " LOAD NO PAL FIX"
 
 go_back:
     lda depth

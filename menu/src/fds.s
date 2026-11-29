@@ -184,7 +184,8 @@ fds_go:
     sta is_fds
     lda #$14                ; CPLD $09 bits 2 + 4, as the clone menu sets them
     sta cpld_or             ; for FDS (bit 2: meaning unknown)
-    ; every FDS game is NTSC (Japan only): correct on a PAL console unless B
+    ; every FDS game is NTSC (Japan only): correct on a PAL console unless
+    ; started with LOAD NO PAL FIX
     lda #0
     sta pal_fix
     lda console

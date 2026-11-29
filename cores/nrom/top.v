@@ -171,7 +171,7 @@ module n8_top #(
             assign gm_prg_wok = 1'b0;
         end else if (MAPPER == 2 || MAPPER == 3 || MAPPER == 7 || MAPPER == 66 ||
                      MAPPER == 71 || MAPPER == 11 || MAPPER == 34 ||
-                     MAPPER == 30 || MAPPER == 31) begin : g_simple
+                     MAPPER == 30 || MAPPER == 31 || MAPPER == 13) begin : g_simple
             // simple discrete mappers (map_simple.v)
             map_simple #(.MAPPER(MAPPER)) simple (
                 .mclk(mclk), .m2(cpu_m2), .rst(os_mode), .cpu_dat(cpu_dat),

@@ -5,7 +5,7 @@ screen (151 mappers), and where n8-open stands on each. Our RBF number
 is 100 + mapper, in `/EDFC/MAPS/`. Names are filled in where they are
 well known; `-` = still to look up (NESdev wiki).
 
-n8-open: 23 of 151 have a core (see the status column).
+n8-open: 24 of 151 have a core (see the status column).
 
 Group (the order of work, see "A note about mappers" in README.md):
 1 = commercially released games (Nintendo and licensed publishers, plus
@@ -29,7 +29,7 @@ mapper is implemented.
 | 10 | MMC4 (FxROM) | 1 | done | `110.RBF` | Fire Emblem Gaiden (incl. battery save) |
 | 11 | Color Dreams | 1 | done | `111.RBF` | Crystal Mines |
 | 12 | - | 3 | open | - | - |
-| 13 | CPROM | 1 | open | - | - |
+| 13 | CPROM | 1 | done | `113.RBF` | Videomation (USA) (PAL patch) |
 | 15 | - | 3 | open | - | - |
 | 16 | Bandai FCG | 1 | open | - | - |
 | 18 | Jaleco SS88006 | 1 | open | - | - |

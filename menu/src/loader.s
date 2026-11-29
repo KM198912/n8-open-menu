@@ -122,7 +122,8 @@ read_maprout:
 
 ; chr_ram_mask: A = CHR RAM size as a mask in 8 KB units (0 = 8 KB): NES 2.0
 ; byte 11 bits 3:0 (size = 64 << n bytes); iNES 1.0: 32 KB for the mappers
-; that bank it (28 Action 53, 30 UNROM 512), else 8 KB. The core's CHR
+; that bank it (28 Action 53, 30 UNROM 512), 16 KB for 13 (CPROM), else
+; 8 KB. The core's CHR
 ; address is cut to this size (top.v), so smaller boards mirror correctly.
 chr_ram_mask:
     lda hdr+7
@@ -152,8 +153,13 @@ chr_ram_mask:
     beq @k32
     cmp #30
     beq @k32
+    cmp #13
+    beq @k16
 @zero:
     lda #0
+    rts
+@k16:
+    lda #1
     rts
 @k32:
     lda #3

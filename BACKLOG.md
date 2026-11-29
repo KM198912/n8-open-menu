@@ -2,6 +2,11 @@
 
 ## Open
 
+- **n8sim: page-cross cycle of indexed reads** (`abs,X`, `abs,Y`,
+  `(zp),Y`): still base counts in `tools/n8sim/cpu6502.py` (branches are
+  exact since 2026-11-29). Matters only for cycle-counted code; the menu's
+  only such loop (`rd_count`) has no indexed reads.
+
 - **Menu: last game / quick start** (like Krikzz's menu; decided 2026-11-26,
   after FDS). Phase 1, the popup, done in simulation 2026-11-27: Select on
   a file opens a box (`FILE MENU`: `SELECT + LOAD` / `SELECT ONLY` /
@@ -93,6 +98,50 @@
   MMC6 (StarTropics, mapper 4 with different PRG RAM) are not supported.
 
 ## Done
+
+- **PAL console detected as NTSC** (2026-11-29, simulation): the NESE-001
+  showed `REGION NTSC` for an NTSC game and no `LOAD NO PAL FIX` - no PAL
+  correction was applied at all. Cause: `region_detect` counts passes of a
+  15-cycle loop between two vblank flags; the code had grown so that the
+  loop straddled `$B000`, both branches crossed the page, 17 cycles per
+  pass, a PAL frame gave ~1956 passes (< 2100 = NTSC). Not seen in `n8sim`:
+  its CPU ignored the branch page-cross cycle. Fix: the loop is `rd_count`
+  in a new page-aligned segment `TIMED` (`menu/os.cfg`) with a link-time
+  `.assert` that it stays in one page; `cpu6502.py` now adds the branch
+  page-cross cycle (the unfixed menu then reproduced the NTSC result on a
+  simulated PAL console). Checked: PAL / NTSC / Dendy, popup, info screen,
+  Videomation patch; FDS boot (Zelda II) unchanged (frame 743, 0 lost
+  bytes). Hardware: works (2026-11-29, NESE-001): info screen and file menu see the PAL
+  console again.
+
+- **LOAD NO PAL FIX in the file menu** (2026-11-29, simulation): replaces
+  "hold B while A starts the game" - since A opens the file menu, B had to
+  be held from before the first A, and B inside the menu closed it. Fourth
+  item, shown only on a PAL console (an NTSC or Dendy console gets a blank
+  row and Down stops at ROM INFO); stores the last game like SELECT + LOAD.
+  Start (last game) always loads with the correction. Info screen hint:
+  `FILE MENU: NO PAL FIX`. Hardware: works (2026-11-29, NESE-001): Videomation started with
+  it shows the old gaps again, with SELECT + LOAD none.
+
+- **Videomation (USA) on PAL** (2026-11-29, FCEUX + simulation): gaps in
+  drawn lines on a PAL console (FCEUX PAL the same, NTSC fine). The canvas
+  is four 64-line bands with one 4 KB CHR RAM page each; after the sprite-0
+  hit the game switches pages 1-3 by counted delay loops (7 / 64 / 64 NTSC
+  lines, cycle count checked against the two balanced input paths: 7278 /
+  7269 cycles). On PAL (106.6 cycles per line) every band ends ~4 lines
+  late. Fix: two `pal_tab` entries (`menu/src/region.s`) cut the four loop
+  counters to 15/16 (`$9B`->`$91`, `$7E`->`$23`, `$DC`->`$81`, `$A1`->`$46`;
+  all switches within 0.01 line). A patched copy was clean in FCEUX PAL;
+  `n8sim`: patched on PAL, untouched on NTSC and with B held. Hardware: works (2026-11-29, NESE-001):
+  lines and stamps unbroken across all four bands.
+
+- **Mapper 13 (CPROM)** (2026-11-29, simulation): in `map_simple.v`
+  (`n8_cprom` -> `113.RBF`). PRG fixed 32 KB, 16 KB CHR RAM: `$0000-$0FFF`
+  page 0, `$1000-$1FFF` one of four 4 KB pages (bits 1:0 of a write to
+  `$8000-$FFFF`), header mirroring. Menu: iNES 1.0 files of mapper 13 get
+  16 KB CHR RAM (`chr_ram_mask`), checked in `n8sim`. `tb_simple` 19
+  checks, 8 mutations, all caught. Hardware: works (2026-11-29, NESE-001):
+  Videomation (the only CPROM game).
 
 - **Homebrew mappers 28 (Action 53), 30 (UNROM 512), 31 (NSF)**
   (2026-11-29, simulation): `map_a53.v` (`n8_a53` -> `128.RBF`), 30 and 31

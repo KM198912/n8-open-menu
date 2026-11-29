@@ -385,6 +385,42 @@ module tb_simple;
             a10_at(14'h2800, 1, "M31 header horizontal");
         end
 
+        if (M == 13) begin
+            // ---- CPROM: 32 KB PRG, 16 KB CHR RAM (4 x 4 KB), vertical
+            setup(8'h01, 8'h81, 8'h01);
+            prg16(16'h8000, 5'd0, "M13 $8000 = PRG 16K 0 (fixed)");
+            prg16(16'hC000, 5'd1, "M13 $C000 = PRG 16K 1 (fixed)");
+            pa = 14'h1400; #20; rd(16'h0000);
+            check("M13 power-on: $1000 page 0", s_chr_map[8:2], 7'd0);
+            check("M13 CHR A11-A10 from the PPU", s_chr_map[1:0], 2'b01);
+            wr(16'h8000, 8'h01);
+            pa = 14'h1000; #20; rd(16'h0000);
+            check("M13 bits 1:0 = 1: $1000 page 1", s_chr_map[8:2], 7'd1);
+            wr(16'hC000, 8'h02);
+            pa = 14'h1C00; #20; rd(16'h0000);
+            check("M13 write at $C000: $1C00 page 2", s_chr_map[8:2], 7'd2);
+            check("M13 $1C00: A11-A10 = 3", s_chr_map[1:0], 2'b11);
+            wr(16'hFFFF, 8'hFF);
+            pa = 14'h1000; #20; rd(16'h0000);
+            check("M13 $FF: bits 1:0 only -> page 3", s_chr_map[8:2], 7'd3);
+            pa = 14'h0C00; #20; rd(16'h0000);
+            check("M13 $0000-$0FFF stays page 0", s_chr_map, 9'd3);
+            prg16(16'h8000, 5'd0, "M13 writes do not bank PRG");
+            pa = 14'h1400; ppu_wr = 0; #50;
+            check("M13 CHR RAM writable", chr_we, 0);
+            ppu_wr = 1; #50;
+            a10_at(14'h2400, 1, "M13 header vertical");
+            a10_at(14'h2800, 0, "M13 vertical: $2800 -> 0");
+            // ---- an 8 KB CHR RAM header: pages 2/3 cut to 0/1 (top.v mask)
+            setup(8'h01, 8'h80, 8'h00);
+            pa = 14'h1000; #20; rd(16'h0000);
+            check("M13 menu: page cleared", s_chr_map[8:2], 7'd0);
+            wr(16'h8000, 8'h03);
+            pa = 14'h1000; #20; rd(16'h0000);
+            check("M13 8 KB CHR RAM: page 3 masked to 1", s_chr_map[8:2], 7'd1);
+            a10_at(14'h2800, 1, "M13 header horizontal");
+        end
+
         $display("mapper %0d: %0d checks, %0d failed", M, checks, fails);
         if (fails == 0) $display("PASS");
         $finish;

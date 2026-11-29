@@ -51,6 +51,7 @@ Generated from `cores/cores.txt` and `docs/mappers.md` by
 | Sunsoft FME-7 (69) | `169.RBF` - banking, CPU-cycle IRQ (with the NTSC-on-PAL correction); no 5B audio yet |
 | Camerica / Codemasters (71) | `171.RBF` - incl. Fire Hawk's one-screen mirroring |
 | Color Dreams (11) | `111.RBF` |
+| CPROM (13) | `113.RBF` - 16 KB CHR RAM in 4 KB pages |
 | BNROM / NINA-001 (34) | `134.RBF` - both boards in one core |
 
 Expansion audio was tested on an original N8 (all of it plays) and one
@@ -78,9 +79,11 @@ splits timed for NTSC fire too early. n8-open corrects this where it can:
 - Games whose own code times out get a small patch while loading, from a
   verified list (`menu/src/region.s`); the ROM file is not changed, and the
   patch is only applied if every original byte at the spot matches.
-  Example: Castlevania (USA).
+  Examples: Castlevania (USA), Videomation (USA) (its canvas changes CHR
+  pages at lines timed by delay loops).
 - The info screen (Select) shows `REGION   NTSC ON PAL NES: FIX` when this
-  applies. Holding B while starting the game with A turns it off.
+  applies. The file menu's `LOAD NO PAL FIX` (only shown on a PAL
+  console) starts the game without it.
 
 What it cannot change: the game runs at 50 instead of 60 frames per second
 (slower game and music), and timing problems in games not covered by the

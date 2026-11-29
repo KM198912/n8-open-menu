@@ -1,7 +1,8 @@
 """6502 CPU core for the n8-open simulator (NES 2A03: no decimal mode).
 
-Official opcodes only. Cycle counts are the base counts (page-cross and
-branch penalties are ignored), which is enough for frame pacing.
+Official opcodes only. Cycle counts are the base counts plus the branch
+penalties (+1 taken, +1 more when the target is in another page than the
+next instruction); the page-cross cycle of indexed reads is not modelled.
 
 The bus object needs read(addr) -> int and write(addr, value).
 """
@@ -109,8 +110,11 @@ class CPU:
     def branch(self, cond):
         off = self.fetch()
         if cond:
+            nxt = self.pc
             self.pc = (self.pc + (off - 256 if off & 0x80 else off)) & 0xFFFF
             self.cycles += 1
+            if (nxt ^ self.pc) & 0xFF00:
+                self.cycles += 1
 
     def _build(self):
         t = {}

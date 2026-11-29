@@ -32,7 +32,7 @@ from `docs/hw-interface.md`. The cartridge's BIOS (in its flash) loads it from
   "LOADING..." stays on screen during PRG; no flashing colours.
 - NTSC games on a PAL console: region detection, IRQ correction in the
   cores (`$86` bit 6) and verified patches for known cases
-  (`src/region.s`); B held with A starts without it. See `../README.md`.
+  (`src/region.s`); the file menu's `LOAD NO PAL FIX` starts without it. See `../README.md`.
 - Battery saves: raw 8 KB `/EDFC/SAVE/<rom name>.sav` (the format emulators
   use), loaded at game start, written back at the next power-on
   ("SAVING..."). Details and safety checks: `src/save.s`.
