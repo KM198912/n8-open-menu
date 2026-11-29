@@ -18,12 +18,12 @@
 #
 # Quartus II 64-Bit
 # Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
-# Date created = 21:57:47  November 27, 2026
+# Date created = 13:29:19  November 29, 2026
 #
 # -------------------------------------------------------------------------- #
 
 QUARTUS_VERSION = "13.0"
-DATE = "21:57:47  November 27, 2026"
+DATE = "13:29:19  November 29, 2026"
 
 # Revisions
 

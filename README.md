@@ -131,6 +131,12 @@ If you need one, open an issue with:
 Do not upload or link ROM files. Issues containing ROMs are closed without
 a response.
 
+Mapper support is tested with my own cartridges. I don't have access to an
+entire game library - a generous neighbour lends me parts of his collection -
+so for some mappers the answer may be "I don't have the hardware to test
+this yet". Please be patient; I'll try to get access to the games. In the
+meantime, pull requests with a mapper implementation are welcome, screenshots of the game running on your clone would be appreciated and make it more likely to be merged.
+
 ## License
 
 n8-open is free software: you can redistribute it and/or modify it under

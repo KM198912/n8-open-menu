@@ -1224,7 +1224,7 @@ menu_gfx:
     lda #1
     ldx #2
     jsr gotoxy
-    PRINT "N8-OPEN MENU 0.2"
+    PRINT "N8-OPEN MENU 0.3"
     rts
 
 vwait:
