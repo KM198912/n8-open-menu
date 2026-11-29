@@ -1,0 +1,69 @@
+name: Bug report
+description: Something in the menu or a core does not work as expected.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not upload or link ROM files.** Issues containing ROMs are
+        closed without a response.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: Including any ERROR code from the status line.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Game or menu screen
+      description: The game (title, region, mapper from ROM INFO) or the menu screen where it happens.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: n8-open version
+      description: As shown on the menu's title line (e.g. N8-OPEN MENU 0.2).
+    validations:
+      required: true
+  - type: input
+    id: console
+    attributes:
+      label: Console
+      description: Model and region (NTSC / PAL), any mods.
+      placeholder: "e.g. NES PAL front-loader, CIC disabled"
+    validations:
+      required: true
+  - type: dropdown
+    id: cart
+    attributes:
+      label: Cartridge
+      options:
+        - EverDrive N8 clone
+        - original EverDrive N8
+        - not sure
+    validations:
+      required: true
+  - type: textarea
+    id: photo
+    attributes:
+      label: Photo or video
+      description: Optional - drag it in here.
+    validations:
+      required: false
+  - type: checkboxes
+    id: norom
+    attributes:
+      label: ROM files
+      options:
+        - label: I have not attached or linked a ROM file.
+          required: true

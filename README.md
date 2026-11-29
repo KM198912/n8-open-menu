@@ -3,6 +3,12 @@
 Open firmware for the EverDrive N8 clone cartridge (NES, 72-pin): menu,
 loader and FPGA mapper cores, written from scratch.
 
+**n8-open is not affiliated with Krikzz.** It is independent firmware for
+clones of the EverDrive N8, written from public documentation (NESdev wiki)
+and our own hardware measurements; no Krikzz code is included or used. Some
+menu conventions (file menu, last game) follow the original's behaviour so
+that users find their way around.
+
 The cartridge: Altera Cyclone II EP2C5 (mapper cores), MAX II CPLD (bus
 glue, SD card, FPGA configuration), 512 KB PRG and CHR SRAM, battery-backed
 save SRAM (a 256 KB chip of which 128 KB are reachable), the BIOS in flash. n8-open replaces what lives on
@@ -109,6 +115,21 @@ leaves a detail open, the source says what was inferred and how it was
 confirmed.
 
 No game ROMs, BIOS images or firmware dumps are part of this repository.
+
+## A note about mappers
+
+n8-open implements the mappers of commercially released games (Nintendo and
+licensed publishers, plus a few unlicensed publishers such as Color Dreams,
+Camerica and AVE) and homebrew mappers. Pirate and multicart boards - there
+are hundreds of them - are not supported by default.
+
+If you need one, open an issue with:
+- the ROM INFO screen of the file (A on the file, then `ROM INFO`), as a
+  photo or the values,
+- the file name and its CRC32 or SHA-1 checksum.
+
+Do not upload or link ROM files. Issues containing ROMs are closed without
+a response.
 
 ## License
 

@@ -15,7 +15,9 @@ from `docs/hw-interface.md`. The cartridge's BIOS (in its flash) loads it from
   `/EDFC/MAPROUT.BIN` routes to a core, and whether FDS is supported
   (`src/mapinfo.s`). B goes back.
 - A on a ROM: the file menu, a box over the list (Up/Down, A confirms,
-  B closes); `SELECT + LOAD` (highlighted first) starts the game. `SELECT + LOAD` / `SELECT ONLY` store the game as the last
+  B closes); `SELECT + LOAD` (highlighted first) starts the game. Loading
+  shows its own screen: `LOADING...` and the file name (without `.nes` /
+  `.fds`). `SELECT + LOAD` / `SELECT ONLY` store the game as the last
   game (and start it / go back to the list); `START: <name>` above the
   status line shows it, also after power-off. Start loads it from any
   folder (B then leads back to where you were); if the file is no longer

@@ -1,12 +1,13 @@
-; "SUPPORTED MAPPERS" screen (Select in the list): what the card's
+; "SUPPORTED MAPPERS" screen (Select in the list): the notice that n8-open
+; is not affiliated with Krikzz (rows 3-5), then what the card's
 ; /EDFC/MAPROUT.BIN routes to a core - the mapper numbers with an entry
 ; (7 per line, rows MI_ROW0.., at most MI_ROWS rows), then the FDS line
 ; (entry $FE). B or Select goes back. Without MAPROUT.BIN: the list shows
 ; the error (read_maprout's code, e.g. $44).
 
 MI_COL  = 2
-MI_ROW0 = 3
-MI_ROWS = 22                ; rows 3-24 (154 numbers); FDS line at row 26
+MI_ROW0 = 7
+MI_ROWS = 17                ; rows 7-23 (119 numbers); FDS line at row 25
 MI_PER  = 7
 
 map_info:
@@ -37,6 +38,18 @@ map_info:
     PRINT "SUPPORTED MAPPERS: "
     lda mi_n
     jsr num3
+    lda #3
+    ldx #MI_COL
+    jsr gotoxy
+    PRINT "N8-OPEN IS NOT AFFILIATED WITH"
+    lda #4
+    ldx #MI_COL
+    jsr gotoxy
+    PRINT "KRIKZZ. INDEPENDENT FIRMWARE"
+    lda #5
+    ldx #MI_COL
+    jsr gotoxy
+    PRINT "FOR EVERDRIVE N8 CLONES."
     lda #MI_ROW0
     sta tmp+3               ; row
     lda #0

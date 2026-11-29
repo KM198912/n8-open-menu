@@ -1,0 +1,58 @@
+name: Mapper request
+description: Ask for a mapper n8-open does not support yet.
+title: "Mapper request: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        n8-open implements the mappers of commercially released games and
+        homebrew mappers; pirate and multicart boards only on request (see
+        "A note about mappers" in the README).
+
+        **Do not upload or link ROM files.** Issues containing ROMs are
+        closed without a response.
+  - type: input
+    id: mapper
+    attributes:
+      label: Mapper number
+      description: As shown in ROM INFO (A on the file, then ROM INFO).
+      placeholder: "e.g. 19"
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Game
+      description: Title and region of the game.
+      placeholder: "e.g. Digital Devil Story: Megami Tensei II (Japan)"
+    validations:
+      required: true
+  - type: input
+    id: filename
+    attributes:
+      label: File name
+      description: The name of the ROM file you tried (the name only, not the file).
+    validations:
+      required: true
+  - type: input
+    id: checksum
+    attributes:
+      label: Checksum
+      description: CRC32 or SHA-1 of the file, if you can - it identifies the dump exactly.
+    validations:
+      required: false
+  - type: textarea
+    id: rominfo
+    attributes:
+      label: ROM INFO screen
+      description: A photo of the ROM INFO screen (drag it in here), or its values.
+    validations:
+      required: true
+  - type: checkboxes
+    id: norom
+    attributes:
+      label: ROM files
+      options:
+        - label: I have not attached or linked a ROM file.
+          required: true

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Which mappers are supported?
+    url: https://github.com/KM198912/n8-open-menu#a-note-about-mappers
+    about: Read "A note about mappers" in the README before requesting one.

@@ -504,11 +504,8 @@ activate:
 
 ; start the selected file (sel)
 start_file:
-    lda #STATUS_ROW         ; "LOADING..." stays on screen while PRG loads;
-    ldx #1                  ; the loader turns rendering off (in vblank)
-    jsr gotoxy_off          ; before CHR, so the screen changes once, from
-    PRINT "LOADING...                    "  ; the text to black - no flashing
-    jsr show
+    jsr load_screen         ; stays while PRG loads; the loader turns rendering
+                            ; off (in vblank) before CHR: one change to black
     lda joy                 ; B held with A: no NTSC-on-PAL correction
     and #BTN_B
     sta no_fix
@@ -516,6 +513,74 @@ start_file:
     sta err
     jsr menu_gfx
     jmp redraw
+
+; loading screen: a clean screen (the popup box and its attributes gone)
+; with LOADING... and the file's long name without its extension (a last
+; dot with three characters after it), wrapped at 28 characters over two
+; lines
+LS_COL = 2
+LS_W   = 28
+load_screen:
+    jsr vwait
+    lda #0
+    sta PPUMASK
+    jsr clear_screen
+    lda #12
+    ldx #11
+    jsr gotoxy
+    PRINT "LOADING..."
+    jsr sel_rec
+    ldy #0                  ; name length up to the last dot -> tmp
+    ldx #$FF
+@scan:
+    lda (rec),y
+    beq @end
+    cmp #'.'
+    bne :+
+    tya
+    tax
+:   iny
+    cpy #NAME_MAX
+    bne @scan
+@end:
+    sty tmp                 ; strip only a real extension: the last dot with
+    cpx #$FF                ; exactly 3 characters after it (names cut at
+    beq :+                  ; NAME_MAX keep everything)
+    txa
+    clc
+    adc #4
+    cmp tmp
+    bne :+
+    stx tmp
+:   lda #15
+    ldx #LS_COL
+    jsr gotoxy              ; (keeps Y)
+    ldy #0
+@l1:
+    cpy tmp
+    bcs @done
+    cpy #LS_W
+    beq @row2
+    lda (rec),y
+    sta PPUDATA
+    iny
+    bne @l1
+@row2:
+    lda #16
+    ldx #LS_COL
+    jsr gotoxy
+    ldy #LS_W
+@l2:
+    cpy tmp
+    bcs @done
+    cpy #2 * LS_W
+    beq @done
+    lda (rec),y
+    sta PPUDATA
+    iny
+    bne @l2
+@done:
+    jmp show
 
 ; ---------------------------------------------------------------- popup
 ; A on a file: a box over the list (FILE MENU) with SELECT + LOAD,

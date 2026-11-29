@@ -94,6 +94,22 @@
 
 ## Done
 
+- **Not-affiliated notice** (2026-11-27): `README.md` (under the first
+  paragraph: not affiliated with Krikzz, written from public documentation
+  and own measurements, no Krikzz code; menu conventions follow the
+  original's behaviour) and the menu's `SUPPORTED MAPPERS` screen (3 lines
+  above the list, which now starts at row 7: 17 rows x 7 = 119 numbers).
+
+- **Menu: loading screen** (2026-11-27, simulation): starting a game no
+  longer writes `LOADING...` into the status line under the still open
+  file menu; `start_file` (A -> `SELECT + LOAD`, Start for the last game)
+  shows a clean screen (box and attributes gone) with `LOADING...` and the
+  long file name, wrapped at 28 characters; a three-letter extension is
+  stripped (a name cut at the list's 51 characters keeps everything - the
+  first try cut `...(v1.0).fds` at the dot in `v1.0`). Simulator: `hello`,
+  a two-line name, the FDS name; `hello.nes`, Zelda II and the last game
+  still start.
+
 - **Sunsoft FME-7 (mapper 69)** (2026-11-27; hardware: Batman: Return of
   the Joker - IRQ split with the PAL correction; 5B audio not yet):
   `cores/nrom/map_fme7.v`, revision `n8_fme7` -> `169.RBF`. From the wiki:
