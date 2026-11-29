@@ -94,6 +94,22 @@
 
 ## Done
 
+- **Homebrew mappers 28 (Action 53), 30 (UNROM 512), 31 (NSF)**
+  (2026-11-29, simulation): `map_a53.v` (`n8_a53` -> `128.RBF`), 30 and 31
+  in `map_simple.v` (`n8_unrom512` -> `130.RBF`, `n8_m31` -> `131.RBF`).
+  Menu: CHR RAM size to the core (`$85` bits 5:0; NES 2.0 byte 11, iNES:
+  32 KB for 28/30, else 8 KB - before, CHR RAM was always cut to 8 KB) and
+  header bits 1 (battery) / 3 (four-screen) in `map_cfg` (no core used
+  them). 30: register at `$C000-$FFFF` with the battery bit, one-screen /
+  four-screen from header bit 3 (four-screen nametables in the last 8 KB of
+  CHR RAM); not supported: flash saves (PRG SRAM without battery or sector
+  erase; the original N8 has none either), submapper 3. 31: power-on
+  `$5FFF` = `$FF`. 28: bank formula after the wiki's table. Board limit:
+  512 KB PRG. `tb_a53` 50, `tb_simple` 25 (30) / 13 (31) checks, 14
+  mutations, 12 caught + 2 equivalent (redundant masks in `map_a53.v`).
+  Menu checked in `n8sim` with five synthetic headers. Hardware test open:
+  test28 / an Action 53 volume, a UNROM 512 game, 2A03 Puritans.
+
 - **Not-affiliated notice** (2026-11-27): `README.md` (under the first
   paragraph: not affiliated with Krikzz, written from public documentation
   and own measurements, no Krikzz code; menu conventions follow the

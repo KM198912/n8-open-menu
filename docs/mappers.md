@@ -5,7 +5,7 @@ screen (151 mappers), and where n8-open stands on each. Our RBF number
 is 100 + mapper, in `/EDFC/MAPS/`. Names are filled in where they are
 well known; `-` = still to look up (NESdev wiki).
 
-n8-open: 20 of 151 have a core (see the status column).
+n8-open: 23 of 151 have a core (see the status column).
 
 Group (the order of work, see "A note about mappers" in README.md):
 1 = commercially released games (Nintendo and licensed publishers, plus
@@ -40,9 +40,9 @@ mapper is implemented.
 | 24 | VRC6a | 1 | done (incl. audio) | `124.RBF` | Akumajou Densetsu |
 | 25 | VRC4b/d / VRC2c | 1 | done | `125.RBF` | Gradius II (IRQ, PAL correction) |
 | 26 | VRC6b | 1 | done | `126.RBF` | Mouryou Senki Madara |
-| 28 | Action 53 | 2 | open | - | - |
-| 30 | UNROM 512 | 2 | open | - | - |
-| 31 | - | 2 | open | - | - |
+| 28 | Action 53 | 2 | done (hardware test open; PRG up to 512 KB) | `128.RBF` | - |
+| 30 | UNROM 512 | 2 | done (hardware test open; no flash save, no submapper 3) | `130.RBF` | - |
+| 31 | NSF compilations | 2 | done (hardware test open; PRG up to 512 KB) | `131.RBF` | - |
 | 32 | Irem G-101 | 1 | open | - | - |
 | 33 | Taito TC0190 | 1 | open | - | - |
 | 34 | BNROM / NINA-001 | 1 | done | `134.RBF` | Deadly Towers (BNROM), Impossible Mission II (NINA-001) |

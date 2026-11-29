@@ -314,6 +314,77 @@ module tb_simple;
             check("M34 menu: CHR $1000 back to 4K 1", s_chr_map[8:2], 7'd1);
         end
 
+        if (M == 30) begin
+            // ---- UNROM 512: 512 KB PRG (32 x 16 KB), 32 KB CHR RAM, vertical, no battery
+            setup(8'h1F, 8'h83, 8'h01);
+            prg16(16'hC000, 5'd31, "M30 $C000 = last 16 KB");
+            wr(16'h8000, 8'h85);                     // bit 7 set, CHR 0, PRG 5
+            prg16(16'h8000, 5'd5, "M30 bits 4:0 = PRG 5 (write at $8000, no battery)");
+            chr8(14'h1C00, 6'd0, "M30 bits 6:5 = CHR RAM bank 0");
+            wr(16'hBFFF, 8'h7E);                     // CHR 3, PRG 30
+            prg16(16'h8000, 5'd30, "M30 PRG 30 (5 bits)");
+            chr8(14'h0000, 6'd3, "M30 CHR RAM bank 3 (32 KB)");
+            a10_at(14'h2400, 1, "M30 header vertical");
+            pa = 14'h2000; #20;
+            check("M30 normal mirroring: nametables from CIRAM", ppu_ciram_ce, 0);
+            // ---- battery bit: register only at $C000-$FFFF
+            setup(8'h1F, 8'h83, 8'h03);
+            wr(16'h8000, 8'h04);
+            prg16(16'h8000, 5'd0, "M30 battery: $8000-$BFFF writes do not select (flash commands)");
+            wr(16'hC000, 8'h04);
+            prg16(16'h8000, 5'd4, "M30 battery: $C000 selects");
+            // ---- one-screen (header bit 3 set, bit 0 clear), switched by bit 7
+            setup(8'h1F, 8'h83, 8'h08);
+            wr(16'h8000, 8'h80);
+            a10_at(14'h2000, 1, "M30 one-screen: bit 7 = 1 -> upper");
+            a10_at(14'h2800, 1, "M30 one-screen upper ($2800)");
+            wr(16'h8000, 8'h00);
+            a10_at(14'h2400, 0, "M30 one-screen: bit 7 = 0 -> lower");
+            // ---- four-screen (header bits 3 and 0): nametables in the last 8 KB of CHR RAM
+            setup(8'h1F, 8'h83, 8'h09);
+            wr(16'h8000, 8'h20);                     // CHR bank 1 for patterns
+            chr8(14'h0400, 6'd1, "M30 four-screen: patterns still banked");
+            pa = 14'h2C05; #20;
+            check("M30 four-screen: CIRAM off", ppu_ciram_ce, 1);
+            check("M30 four-screen: CHR SRAM on", chr_ce, 0);
+            rd(16'h0000);
+            check("M30 four-screen: $2C05 -> last 8 KB of CHR RAM", s_chr_map[8:3], 6'd3);
+            check("M30 four-screen: $2C05 -> CHR A12-A10 = 3", s_chr_map[2:0], 3'd3);
+            pa = 14'h3000; #20; rd(16'h0000);
+            check("M30 four-screen: $3000 scratch also in CHR RAM", s_chr_map, 9'h01C);
+            pa = 14'h2400; ppu_wr = 0; #50;
+            check("M30 four-screen: nametable write goes to CHR RAM", chr_we, 0);
+            ppu_wr = 1; #50;
+            // ---- an 8 KB CHR RAM header: banks cut to 8 KB (top.v mask)
+            setup(8'h1F, 8'h80, 8'h01);
+            wr(16'h8000, 8'h60);
+            chr8(14'h0000, 6'd0, "M30 8 KB CHR RAM header: bank 3 masked to 0");
+        end
+
+        if (M == 31) begin
+            // ---- NSF mapper: 512 KB PRG (128 x 4 KB), 8 KB CHR RAM
+            setup(8'h1F, 8'h80, 8'h01);
+            rd(16'hF000); check("M31 power-on: $F000 = last 4 KB ($FF -> 127)", s_prg_map[8:2], 7'd127);
+            rd(16'h8000); check("M31 power-on: $8000 slot = 0", s_prg_map[8:2], 7'd0);
+            wr(16'h5FF8, 8'h12);
+            rd(16'h8FFF); check("M31 $5FF8 = $12: $8000-$8FFF bank $12", s_prg_map[8:2], 7'h12);
+            check("M31 4 KB banks: A11-A10 from the CPU", s_prg_map[1:0], 2'b11);
+            wr(16'h5003, 8'h45);                     // address bits 2:0 only
+            rd(16'hB000); check("M31 $5003: slot 3 ($B000) = $45", s_prg_map[8:2], 7'h45);
+            rd(16'h9000); check("M31 other slots unchanged ($9000 = 0)", s_prg_map[8:2], 7'd0);
+            wr(16'h5FFF, 8'h00);
+            rd(16'hFFFC); check("M31 $5FFF = 0: $F000 bank 0", s_prg_map[8:2], 7'd0);
+            wr(16'h8000, 8'h33);
+            rd(16'h8000); check("M31 writes to $8000 are no register", s_prg_map[8:2], 7'h12);
+            pa = 14'h1C00; #20; rd(16'h0000);
+            check("M31 CHR RAM 8 KB unbanked", s_chr_map, 9'd7);
+            a10_at(14'h2400, 1, "M31 header vertical");
+            setup(8'h1F, 8'h80, 8'h00);
+            rd(16'hF000); check("M31 menu: $5FFF back to $FF", s_prg_map[8:2], 7'd127);
+            rd(16'hB000); check("M31 menu: slot 3 back to 0", s_prg_map[8:2], 7'd0);
+            a10_at(14'h2800, 1, "M31 header horizontal");
+        end
+
         $display("mapper %0d: %0d checks, %0d failed", M, checks, fails);
         if (fails == 0) $display("PASS");
         $finish;

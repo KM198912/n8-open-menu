@@ -120,6 +120,45 @@ read_maprout:
     jsr clus_to_lba
     jmp sd_read             ; carry/A as sd_read
 
+; chr_ram_mask: A = CHR RAM size as a mask in 8 KB units (0 = 8 KB): NES 2.0
+; byte 11 bits 3:0 (size = 64 << n bytes); iNES 1.0: 32 KB for the mappers
+; that bank it (28 Action 53, 30 UNROM 512), else 8 KB. The core's CHR
+; address is cut to this size (top.v), so smaller boards mirror correctly.
+chr_ram_mask:
+    lda hdr+7
+    and #$0C
+    cmp #$08
+    bne @ines
+    lda hdr+11
+    and #$0F
+    sec
+    sbc #7                  ; n - 7 = log2(size / 8 KB)
+    bcc @zero               ; below 8 KB (or 0): 8 KB
+    beq @zero
+    cmp #6
+    bcc :+
+    lda #6                  ; at most 512 KB (the board)
+:   tax
+    lda #0
+@bits:
+    sec
+    rol
+    dex
+    bne @bits
+    rts
+@ines:
+    lda mapper
+    cmp #28
+    beq @k32
+    cmp #30
+    beq @k32
+@zero:
+    lda #0
+    rts
+@k32:
+    lda #3
+    rts
+
 ; launch: start the game in LIST record `sel`. Returns only on error
 ; (carry set, A = code); CHR pages 0/1 may be overwritten by then.
 launch:
@@ -294,11 +333,13 @@ launch:
     and #$3F
     jmp @chr_set
 @chr_ram:
-    lda #$80                ; bit 7: CHR RAM
+    jsr chr_ram_mask        ; bit 7: CHR RAM, bits 5:0: its size (8 KB units - 1)
+    ora #$80
 @chr_set:
     sta cfg_chr
     lda hdr+6
-    and #$01                ; 1 = vertical mirroring
+    and #$0B                ; bit 0: 1 = vertical mirroring, bit 1: battery,
+                            ; bit 3: four-screen (mapper 30)
     ldx pal_fix
     beq @cfg
     ora #$40                ; bit 6: NTSC game on PAL - cores correct IRQ timing
