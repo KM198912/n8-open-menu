@@ -99,6 +99,25 @@
 
 ## Done
 
+- **Mapper 18 (Jaleco SS88006)** (2026-11-29; hardware 2026-11-30: The Lord
+  of King): `map_ss88006.v`
+  (`n8_ss88006` -> `118.RBF`). PRG 3 x 8 KB + fixed last, 8 x 1 KB CHR, both
+  written as 4-bit halves (the chip sees only A14-A12, A1-A0, D3-D0);
+  `$9002` PRG RAM enable / write allow; mirroring `$F002`; IRQ: 16-bit
+  reload `$E000-$E003`, `$F000` reload + acknowledge, `$F001` count + width
+  (4 / 8 / 12 / 16 bits, upper bits kept) + acknowledge, counts down every
+  CPU cycle. Chosen (not documented): keeps counting after the borrow; PRG
+  RAM enabled and writable at power-on. `$F003` (uPD7755/7756 speech chip)
+  ignored - no voice samples. NTSC-on-PAL correction: the FME-7 logic moved
+  to a shared `pal_cyc.v` (FME-7 unchanged: `tb_fme7` 51 checks, same split
+  lines). `tb_ss88006` 75 checks; 25 mutations, 24 caught + 1 equivalent
+  (power-on RAM bits, overwritten by the menu's reset). Hardware: The Lord
+  of King (title, HUD, gameplay) on a PAL NESE-001 with the PAL correction.
+  The garbage below the HUD on PAL is the game's own NTSC timing - Nestopia
+  (PAL) shows the same amount, FCEUX more; not the core. FME-7 rebuild on
+  `pal_cyc.v` confirmed with Batman (status bar fine). Magic John and Pizza
+  Pop untested.
+
 - **PAL console detected as NTSC** (2026-11-29, simulation): the NESE-001
   showed `REGION NTSC` for an NTSC game and no `LOAD NO PAL FIX` - no PAL
   correction was applied at all. Cause: `region_detect` counts passes of a

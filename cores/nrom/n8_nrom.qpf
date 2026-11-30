@@ -18,22 +18,23 @@
 #
 # Quartus II 64-Bit
 # Version 13.0.1 Build 232 06/12/2013 Service Pack 1 SJ Web Edition
-# Date created = 14:54:20  November 29, 2026
+# Date created = 19:04:08  November 29, 2026
 #
 # -------------------------------------------------------------------------- #
 
 QUARTUS_VERSION = "13.0"
-DATE = "14:54:20  November 29, 2026"
+DATE = "19:04:08  November 29, 2026"
 
 # Revisions
 
+PROJECT_REVISION = "n8_fme7"
+PROJECT_REVISION = "n8_ss88006"
 PROJECT_REVISION = "n8_cprom"
 PROJECT_REVISION = "n8_m31"
 PROJECT_REVISION = "n8_unrom512"
 PROJECT_REVISION = "n8_a53"
 PROJECT_REVISION = "n8_fds"
 PROJECT_REVISION = "n8_camerica"
-PROJECT_REVISION = "n8_fme7"
 PROJECT_REVISION = "n8_gxrom"
 PROJECT_REVISION = "n8_vrc6b"
 PROJECT_REVISION = "n8_vrc25"

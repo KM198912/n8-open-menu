@@ -2,7 +2,7 @@
 # n8-open: run the core testbenches with Icarus Verilog (from WSL)
 set -e
 cd "$(dirname "$0")"
-SRC="../nrom/top.v ../nrom/osmap.v ../nrom/map_nrom.v ../nrom/map_mmc1.v ../nrom/map_mmc3.v ../nrom/map_mmc5.v ../nrom/map_simple.v ../nrom/map_vrc6.v ../nrom/map_fds.v ../nrom/aud_dac.v ../nrom/fds_snd.v ../nrom/mmc5_snd.v ../nrom/map_mmc2.v ../nrom/map_vrc4.v ../nrom/vrc_irq.v ../nrom/map_fme7.v ../nrom/map_a53.v"
+SRC="../nrom/top.v ../nrom/osmap.v ../nrom/map_nrom.v ../nrom/map_mmc1.v ../nrom/map_mmc3.v ../nrom/map_mmc5.v ../nrom/map_simple.v ../nrom/map_vrc6.v ../nrom/map_fds.v ../nrom/aud_dac.v ../nrom/fds_snd.v ../nrom/mmc5_snd.v ../nrom/map_mmc2.v ../nrom/map_vrc4.v ../nrom/vrc_irq.v ../nrom/map_fme7.v ../nrom/map_a53.v ../nrom/map_ss88006.v ../nrom/pal_cyc.v"
 for tb in tb_mmc1 tb_mmc3 tb_mmc5; do
     echo "== $tb"
     iverilog -g2005 -o $tb $tb.v $SRC
@@ -31,6 +31,9 @@ done
 echo "== tb_a53"
 iverilog -g2005 -o tb_a53 tb_a53.v $SRC
 vvp -n tb_a53 | grep -v finish
+echo "== tb_ss88006"
+iverilog -g2005 -o tb_ss88006 tb_ss88006.v $SRC
+vvp -n tb_ss88006 | grep -v finish
 echo "== tb_fme7"
 iverilog -g2005 -o tb_fme7 tb_fme7.v $SRC
 vvp -n tb_fme7 | grep -v finish

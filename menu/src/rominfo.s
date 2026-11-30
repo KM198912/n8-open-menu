@@ -422,11 +422,12 @@ dec_lo: .byte <10000, <1000, <100, <10, <1
 dec_hi: .byte >10000, >1000, >100, >10, >1
 
 map_ids:
-    .byte 0, 1, 2, 3, 4, 5, 7, 9, 10, 11, 13, 19, 21, 22, 23, 24, 25, 26, 34, 66, 69, 71, 73, 75, 85, 206
+    .byte 0, 1, 2, 3, 4, 5, 7, 9, 10, 11, 13, 18, 19, 21, 22, 23, 24, 25, 26, 28, 30, 31, 34, 66, 69, 71
+    .byte 73, 75, 85, 206
 MAP_COUNT = * - map_ids
 map_names:
-    .word mn0, mn1, mn2, mn3, mn4, mn5, mn7, mn9, mn10, mn11, mn13, mn19, mn21, mn22
-    .word mn23, mn24, mn25, mn26, mn34, mn66, mn69, mn71, mn73, mn75, mn85, mn206
+    .word mn0, mn1, mn2, mn3, mn4, mn5, mn7, mn9, mn10, mn11, mn13, mn18, mn19, mn21, mn22
+    .word mn23, mn24, mn25, mn26, mn28, mn30, mn31, mn34, mn66, mn69, mn71, mn73, mn75, mn85, mn206
 mn0:   .byte "NROM", 0
 mn1:   .byte "MMC1", 0
 mn2:   .byte "UXROM", 0
@@ -438,6 +439,7 @@ mn9:   .byte "MMC2", 0
 mn10:  .byte "MMC4", 0
 mn11:  .byte "COLOR DREAMS", 0
 mn13:  .byte "CPROM", 0
+mn18:  .byte "SS88006", 0
 mn19:  .byte "NAMCO 163", 0
 mn21:  .byte "VRC4", 0
 mn22:  .byte "VRC2", 0
@@ -445,6 +447,9 @@ mn23:  .byte "VRC2/4", 0
 mn24:  .byte "VRC6", 0
 mn25:  .byte "VRC4", 0
 mn26:  .byte "VRC6", 0
+mn28:  .byte "ACTION 53", 0
+mn30:  .byte "UNROM 512", 0
+mn31:  .byte "NSF", 0
 mn34:  .byte "BNROM/NINA", 0
 mn66:  .byte "GXROM", 0
 mn69:  .byte "FME-7", 0

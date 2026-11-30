@@ -48,6 +48,7 @@ Generated from `cores/cores.txt` and `docs/mappers.md` by
 | VRC6 (24, 26) | `124.RBF`, `126.RBF` - banking, IRQ, audio (2 pulses + saw on `cpu_exp`) |
 | GxROM (66) | `166.RBF` |
 | Action 53 (28), UNROM 512 (30), NSF (31) | `128.RBF`, `130.RBF`, `131.RBF` - homebrew; UNROM 512 incl. four-screen, no flash save |
+| Jaleco SS88006 (18) | `118.RBF` - banking, CPU-cycle IRQ in 4/8/12/16-bit modes (with the NTSC-on-PAL correction); no speech chip (voice samples missing) |
 | Sunsoft FME-7 (69) | `169.RBF` - banking, CPU-cycle IRQ (with the NTSC-on-PAL correction); no 5B audio yet |
 | Camerica / Codemasters (71) | `171.RBF` - incl. Fire Hawk's one-screen mirroring |
 | Color Dreams (11) | `111.RBF` |

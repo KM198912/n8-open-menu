@@ -5,7 +5,7 @@ screen (151 mappers), and where n8-open stands on each. Our RBF number
 is 100 + mapper, in `/EDFC/MAPS/`. Names are filled in where they are
 well known; `-` = still to look up (NESdev wiki).
 
-n8-open: 24 of 151 have a core (see the status column).
+n8-open: 25 of 151 have a core (see the status column).
 
 Group (the order of work, see "A note about mappers" in README.md):
 1 = commercially released games (Nintendo and licensed publishers, plus
@@ -32,7 +32,7 @@ mapper is implemented.
 | 13 | CPROM | 1 | done | `113.RBF` | Videomation (USA) (PAL patch) |
 | 15 | - | 3 | open | - | - |
 | 16 | Bandai FCG | 1 | open | - | - |
-| 18 | Jaleco SS88006 | 1 | open | - | - |
+| 18 | Jaleco SS88006 | 1 | done (no ADPCM speech chip) | `118.RBF` | The Lord of King |
 | 19 | Namco 163 | 1 | open | - | - |
 | 21 | VRC4a / VRC4c | 1 | done | `121.RBF` | Wai Wai World 2 |
 | 22 | VRC2a | 1 | done | `122.RBF` | TwinBee 3 |

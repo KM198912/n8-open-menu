@@ -22,6 +22,7 @@ revision sets the `MAPPER` parameter and becomes its own RBF:
 | 28 Action 53 | `n8_a53` | `map_a53.v`  | `/EDFC/MAPS/128.RBF`   |
 | 30 UNROM 512 | `n8_unrom512` | `map_simple.v` | `/EDFC/MAPS/130.RBF` |
 | 31 NSF      | `n8_m31`  | `map_simple.v` | `/EDFC/MAPS/131.RBF` |
+| 18 SS88006  | `n8_ss88006` | `map_ss88006.v` | `/EDFC/MAPS/118.RBF` |
 | 69 FME-7    | `n8_fme7` | `map_fme7.v` | `/EDFC/MAPS/169.RBF`   |
 | 71 Camerica | `n8_camerica` | `map_simple.v` | `/EDFC/MAPS/171.RBF` |
 | 11 Color Dreams | `n8_cdream` | `map_simple.v` | `/EDFC/MAPS/111.RBF` |
